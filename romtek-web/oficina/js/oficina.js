@@ -1,9 +1,9 @@
-import { THREE, scene, camara, controles, renderer, lienzo, CENTRO, construirMundo, colocarEtiquetas, actualizarMundo, etiqueta } from "./escena.js";
+import { THREE, scene, camara, controles, renderer, lienzo, CENTRO, construirMundo, colocarEtiquetas, actualizarMundo, etiqueta, fundir, ponerLuz, esDeNoche, marcarEtapas, enlazar, actualizarPizarra } from "./escena.js";
 import { SALAS, DESPACHO, RECEPCION, JUNTAS, CAFE, API_BASE } from "./datos.js";
 import { personas, crearPersonas, actualizarGente, animar, interaccion } from "./gente.js";
-import { iniciarChat, elegirChat, setAlElegir, aFeed, marcarTrabajo, iniciarPipeline } from "./ui.js";
+import { iniciarChat, elegirChat, setAlElegir, aFeed, estadoVivo, iniciarPipeline, alCambiarTareas } from "./ui.js";
 
-construirMundo(); crearPersonas();
+construirMundo(); crearPersonas(); fundir();
 
 /* ===== Nombres de las salas (se ven de lejos; las personas, solo de cerca o cuando hacen algo) ===== */
 const salasEtq = [];
@@ -20,6 +20,12 @@ let modo = "auto"; try { modo = localStorage.getItem("oficina-nombres") || "auto
 function cambiarModo() { modo = MODOS[(MODOS.indexOf(modo) + 1) % MODOS.length]; try { localStorage.setItem("oficina-nombres", modo); } catch (e) { /* ok */ } document.getElementById("b-nombres").textContent = TEXTO_MODO[modo]; }
 document.getElementById("b-nombres").textContent = TEXTO_MODO[modo];
 document.getElementById("b-nombres").addEventListener("click", cambiarModo);
+/* ----- Luz: con la hora de Bogotá, o siempre de día o de noche ----- */
+const LUCES = ["auto", "dia", "noche"], TEXTO_LUZ = { auto: "Luz: auto", dia: "Luz: día", noche: "Luz: noche" };
+let luz = "auto"; try { luz = localStorage.getItem("oficina-luz") || "auto"; } catch (e) { /* sin almacenamiento */ }
+const verLuz = (ya) => { document.getElementById("b-luz").textContent = TEXTO_LUZ[luz]; ponerLuz(luz === "noche" || (luz === "auto" && esDeNoche()), ya); };
+function cambiarLuz() { luz = LUCES[(LUCES.indexOf(luz) + 1) % 3]; try { localStorage.setItem("oficina-luz", luz); } catch (e) { /* ok */ } verLuz(); }
+document.getElementById("b-luz").addEventListener("click", cambiarLuz); verLuz(true); setInterval(() => verLuz(), 60000);
 function visibilidadEtiquetas(ahora) {
   const z = camara.zoom;
   personas.forEach((p, id) => {
@@ -50,6 +56,7 @@ addEventListener("keydown", (e) => {
   if (escribiendo() || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === "KeyN") return cambiarModo();
   if (e.code === "KeyR") return reiniciarVista();
+  if (e.code === "KeyL") return cambiarLuz();
   if (["KeyW", "KeyA", "KeyS", "KeyD", "KeyQ", "KeyE", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) { teclas.add(e.code); e.preventDefault(); }
 });
 addEventListener("keyup", (e) => setTimeout(() => teclas.delete(e.code), 90));   // un toque corto también cuenta
@@ -114,15 +121,28 @@ lienzo.addEventListener("pointerup", (e) => {
 lienzo.addEventListener("pointermove", (e) => { interaccion.hover = bajo(e); lienzo.style.cursor = interaccion.hover ? "pointer" : "grab"; });
 
 /* ===== Sincronía con el servidor ===== */
-let cursor = 0, primera = true;
+let cursor = 0, primera = true, activosAhora = {};
+const cima = (id) => { const p = personas.get(id); return new THREE.Vector3(p.escritorio.x, 1.9, p.escritorio.z); };
+function reflejar(agentes) {                                              // lo que pasa en el servidor, dibujado en el edificio
+  activosAhora = agentes;
+  personas.forEach((p, id) => { const a = agentes[id]; p.trabajando = !!a; if (a) { p.tarea = a.tarea; p.paso = a.paso || ""; } });
+  marcarEtapas([1, 2, 3, 4, 5].map((n) => SALAS.some((s) => s.etapa === String(n) && s.agentes.some((a) => agentes[a.id]))));
+  const h = agentes.romtek; enlazar(h ? Object.keys(agentes).filter((id) => id !== "romtek" && personas.has(id) && agentes[id].job === h.job).map((id) => [id, cima("romtek"), cima(id)]) : []);
+  estadoVivo(agentes);
+  actualizarPizarra({ activos: Object.keys(agentes).filter((id) => personas.has(id)).map((id) => personas.get(id).datos.nombre.split(" ")[0] + ": " + (agentes[id].paso || agentes[id].tarea)) });
+}
+alCambiarTareas((n) => actualizarPizarra(n));
+const avisoCaja = document.getElementById("aviso");
 async function sondear() {
   try {
-    const j = await (await fetch(API_BASE + "/estado?desde=" + cursor)).json();
-    personas.forEach((p, id) => { const a = j.agentes[id]; const t = !!a; if (p.trabajando !== t) marcarTrabajo(id, t); p.trabajando = t; if (a) p.tarea = a.tarea; });
-    if (primera) { primera = false; } else j.eventos.forEach((ev) => { aFeed(ev); animar(ev); });
-    cursor = j.ultimo;
-  } catch (e) { /* servidor apagado: la vista queda quieta */ }
-  setTimeout(sondear, 1000);
+    const r = await fetch(API_BASE + "/estado?desde=" + cursor), j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Sin conexión con la oficina");
+    if (j.ultimo < cursor) { cursor = 0; primera = true; }                 // el servidor se reinició: la numeración empieza de nuevo
+    reflejar(j.agentes);
+    if (primera) { primera = false; j.eventos.slice(-40).forEach((ev) => aFeed(ev)); } else j.eventos.filter((ev) => ev.i > cursor).forEach((ev) => { aFeed(ev); animar(ev); });
+    cursor = j.ultimo; avisoCaja.hidden = !j.aviso; avisoCaja.textContent = j.aviso || "";
+  } catch (e) { avisoCaja.hidden = false; avisoCaja.textContent = "La oficina está sin conexión. Revisa que el Mac esté encendido y el servidor abierto."; if (Object.keys(activosAhora).length) reflejar({}); }
+  setTimeout(sondear, document.hidden ? 5000 : 1000);
 }
 
 /* ===== Animación ===== */
@@ -137,5 +157,5 @@ function bucle() {
 }
 let shiftAbajo = false;
 addEventListener("keydown", (e) => { if (e.key === "Shift") shiftAbajo = true; }); addEventListener("keyup", (e) => { if (e.key === "Shift") shiftAbajo = false; });
-window.oficina = { controles, camara, teclas, personas };   // para revisar la vista desde la consola del navegador
+window.oficina = { controles, camara, teclas, personas, renderer };   // para revisar la vista desde la consola del navegador
 sondear(); bucle();

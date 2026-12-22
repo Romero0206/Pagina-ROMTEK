@@ -1,37 +1,40 @@
-import { THREE, scene, caja, esfera, mat, C, silla, escritorio, camino, puntoLibre, etiqueta, viaje } from "./escena.js";
+import { THREE, scene, caja, esfera, mat, C, silla, escritorio, camino, puntoLibre, etiqueta, viaje, contenido, CONTENIDO } from "./escena.js";
 import { SALAS, JEFE, DESPACHO } from "./datos.js";
 const CX = DESPACHO.x + DESPACHO.w / 2;
 
 export const personas = new Map();   // id -> persona (agentes, el jefe y la recepcionista)
-const camisa = (p) => p.traje ?? C.marino;
+const camisa = (p) => p.traje ?? p.ropa ?? C.marino;
+const capsula = (r, l, c, x, y, z, padre) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 4, 12), mat(c)); m.position.set(x, y, z); m.castShadow = true; padre.add(m); return m; };
 
 /* ===== Una persona con piernas, brazos que teclean o caminan, y carpeta en la mano ===== */
 function persona(p, px, pz, giro = 0) {
-  const g = new THREE.Group(); g.position.set(px, 0, pz); g.rotation.y = giro; scene.add(g);   // mira hacia -z
-  const cuerpo = new THREE.Group(); g.add(cuerpo);
-  caja(.55, .6, .32, camisa(p), 0, 1.0, 0, cuerpo);
+  const g = new THREE.Group(); g.position.set(px, 0, pz); g.rotation.y = giro; g.scale.setScalar(1.2); g.userData.vivo = true; scene.add(g);   // mira hacia -z
+  const cuerpo = new THREE.Group(); g.add(cuerpo); const pant = p.traje ? camisa(p) : 0x27313f;
+  const tronco = capsula(.235, .3, camisa(p), 0, 1.0, 0, cuerpo); tronco.scale.set(1.18, 1, .78);
+  capsula(.075, .06, p.piel, 0, 1.36, 0, cuerpo);                                                      // cuello
   if (p.traje) {
-    caja(.24, .52, .02, 0xf4f6f8, 0, 1.02, -.165, cuerpo);                                   // camisa blanca
-    caja(.07, .42, .02, p.corbata ?? C.electrico, 0, .98, -.18, cuerpo);                      // corbata
-    [-1, 1].forEach((s) => { const sol = caja(.1, .5, .03, camisa(p), s * .13, 1.02, -.17, cuerpo); sol.rotation.z = s * .12; });
-    if (p.pano) caja(.06, .05, .02, 0xf4f6f8, .17, 1.2, -.175, cuerpo);                       // pañuelo de bolsillo
-  }
-  const cabeza = new THREE.Group(); cabeza.position.set(0, 1.5, 0); cuerpo.add(cabeza);
-  esfera(.19, p.piel, 0, 0, 0, cabeza); esfera(.2, p.pelo, 0, .05, .04, cabeza);
-  if (p.largo) caja(.4, .42, .16, p.pelo, 0, -.1, .14, cabeza);
-  const brazos = [-1, 1].map((s) => { const b = new THREE.Group(); b.position.set(s * .33, 1.22, -.02); cuerpo.add(b);
-    caja(.14, .5, .14, camisa(p), 0, -.22, -.1, b); esfera(.08, p.piel, 0, -.48, -.1, b); return b; });
-  const piernas = [-1, 1].map((s) => { const m = new THREE.Group(); m.position.set(s * .15, .68, 0); cuerpo.add(m);
-    caja(.17, .44, .17, p.traje ? camisa(p) : C.oscuro, 0, -.22, 0, m);
-    const r = new THREE.Group(); r.position.set(0, -.44, 0); m.add(r);
-    caja(.16, .44, .16, p.traje ? camisa(p) : C.oscuro, 0, -.22, 0, r); caja(.18, .08, .26, 0x10151c, 0, -.46, -.05, r); return { m, r }; });
+    caja(.2, .44, .03, 0xf4f6f8, 0, 1.08, -.176, cuerpo); caja(.065, .38, .03, p.corbata ?? C.electrico, 0, 1.05, -.192, cuerpo);
+    [-1, 1].forEach((s) => { const sol = caja(.1, .46, .035, camisa(p), s * .115, 1.08, -.185, cuerpo); sol.rotation.z = s * .16; });
+    if (p.pano) caja(.06, .05, .02, 0xf4f6f8, .19, 1.18, -.18, cuerpo);
+  } else caja(.15, .07, .03, 0xf4f6f8, -.12, 1.12, -.185, cuerpo);                                     // carné del equipo
+  const cabeza = new THREE.Group(); cabeza.position.set(0, 1.57, 0); cuerpo.add(cabeza);
+  esfera(.2, p.piel, 0, 0, 0, cabeza).scale.set(.95, 1.1, 1); esfera(.03, p.piel, 0, -.02, -.2, cabeza);
+  [-1, 1].forEach((s) => esfera(.024, 0x1a1a1e, s * .075, .03, -.182, cabeza));
+  const pelo = new THREE.Mesh(new THREE.SphereGeometry(.225, 22, 14, 0, Math.PI * 2, 0, Math.PI * .56), mat(p.pelo, { roughness: .55 })); pelo.position.set(0, .035, .025); pelo.rotation.x = .42; pelo.scale.set(1, 1.08, 1.05); pelo.castShadow = true; cabeza.add(pelo);
+  if (p.largo) { const m = capsula(.15, .24, p.pelo, 0, -.14, .13, cabeza); m.scale.set(1.3, 1, .6); [-1, 1].forEach((s) => capsula(.05, .24, p.pelo, s * .19, -.12, .02, cabeza)); }
+  const brazos = [-1, 1].map((s) => { const b = new THREE.Group(); b.position.set(s * .33, 1.2, -.02); cuerpo.add(b);
+    const m = capsula(.075, .36, camisa(p), 0, -.2, -.06, b); m.rotation.x = .12; esfera(.078, p.piel, 0, -.46, -.09, b); return b; });
+  const piernas = [-1, 1].map((s) => { const m = new THREE.Group(); m.position.set(s * .13, .7, 0); cuerpo.add(m);
+    capsula(.1, .28, pant, 0, -.2, 0, m);
+    const r = new THREE.Group(); r.position.set(0, -.42, 0); m.add(r);
+    capsula(.085, .28, pant, 0, -.18, 0, r); caja(.16, .1, .29, 0x10151c, 0, -.4, -.05, r); return { m, r }; });
   const carpeta = new THREE.Group(); carpeta.position.set(.3, .9, -.45); carpeta.visible = false; cuerpo.add(carpeta);
   caja(.34, .05, .44, 0x4db3ff, 0, 0, 0, carpeta, { emissive: 0x4db3ff, emissiveIntensity: 1.5 });
   const anillo = new THREE.Mesh(new THREE.RingGeometry(.7, .85, 40), new THREE.MeshBasicMaterial({ color: 0x22a15b, transparent: true, opacity: 0, side: THREE.DoubleSide }));
   anillo.rotation.x = -Math.PI / 2; anillo.position.set(0, .13, -.2); g.add(anillo);
   const zona = new THREE.Mesh(new THREE.CylinderGeometry(.8, .8, 1.9, 8), new THREE.MeshBasicMaterial({ visible: false }));
   zona.position.y = 1; zona.userData.id = p.id; g.add(zona);
-  return { datos: p, grupo: g, cuerpo, cabeza, brazos, piernas, carpeta, anillo, zona, pantalla: null, trabajando: false, tarea: "", fase: Math.random() * 6,
+  return { datos: p, grupo: g, cuerpo, cabeza, brazos, piernas, carpeta, anillo, zona, pantalla: null, trabajando: false, tarea: "", paso: "", fase: Math.random() * 6,
     silla: new THREE.Vector3(px, 0, pz), giroSilla: giro, lev: 0, levObj: 0, mov: null, giroObj: null, cam: false, lleva: false, espera: false,
     ubic: "silla", pend: 0, cadena: Promise.resolve(), habla: null, posEtq: new THREE.Vector3(), escritorio: new THREE.Vector3(),
     cima() { return this.grupo.position.clone().add(new THREE.Vector3(0, 2.3 + .32 * this.lev, 0)); } };
@@ -47,7 +50,7 @@ export function crearPersonas() {
     const n = r.agentes.length;
     r.agentes.forEach((a, i) => {
       const dx = r.x + (r.w / n) * (i + .5), dz = r.z + r.d * .38;
-      const pantalla = new THREE.MeshStandardMaterial({ color: 0x0e2a55, emissive: 0x2a8bff, emissiveIntensity: .25, roughness: .3 });
+      const tex = contenido(CONTENIDO[a.id] ?? "codigo"), pantalla = new THREE.MeshStandardMaterial({ color: 0x0b1626, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .25, roughness: .3 });
       escritorio(dx, dz, pantalla); silla(dx, dz + 1.35, 0, C.marino);
       const pr = persona(a, dx, dz + 1.3); pr.pantalla = pantalla; pr.escritorio.set(dx, 0, dz); personas.set(a.id, pr); ponerEtiqueta(pr);
     });
@@ -72,6 +75,7 @@ const hasta = async (cond, ms) => { const t0 = performance.now(); while (!cond()
 const pasar = (de, a) => viaje(de.cima(), a.cima(), 0xffffff, .8, 1.2);
 const primero = (p) => p.datos.nombre.split(" ")[0];
 const get = (id) => personas.get(id);
+const corto = (t, n) => { const l = String(t || "").replace(/^\W*RELEVO\W.*$/gm, "").replace(/[#*`_>|]/g, "").replace(/\s+/g, " ").trim(); return l.length > n ? l.slice(0, n - 1) + "…" : l; };
 
 /* Junto al escritorio de cada persona (a un lado), siempre en una celda libre */
 const visita = (p, lado = 1) => puntoLibre(p.escritorio.x + lado * 1.9, p.escritorio.z + .9);
@@ -107,15 +111,26 @@ function reportar(ev) {
   const ag = get(ev.de), h = get("romtek");
   if (!ag || !ag.escritorio) return;
   reportesPend++;
+  const resumen = corto(ev.texto, 90);
   encolar(ag, async () => {
     await hasta(() => !ag.espera, 30000);
     await hasta(() => performance.now() > (ag.visualHasta || 0) && !ag.trabajando, 600000);   // mientras el servidor diga que trabaja, sigue en su escritorio
-    habla(ag, "Llevo mi informe a Harvey", 3500); await levantar(ag); ag.lleva = true;
+    habla(ag, resumen || "Llevo mi informe a Harvey", 5000); await levantar(ag); ag.lleva = true;
     await irA(ag, visita(h, 1));
     await hasta(() => h.ubic === "silla" && h.pend === 0, 15000);
     await mirarA(ag, h.grupo.position); pasar(ag, h); await esperar(800);
     ag.lleva = false; reportesPend--; habla(h, "Gracias, " + primero(ag), 2500);
     await sentar(ag);
+  });
+}
+/* Relevo: la persona se levanta y le lleva a su compañero lo que necesita, sin pasar por Harvey */
+function relevar(ev) {
+  const de = get(ev.de), a = get(ev.a); if (!de || !a || de === a) return;
+  encolar(de, async () => {
+    habla(de, primero(a) + ", te dejo un relevo", 3000); if (de.ubic === "silla") await levantar(de);
+    de.lleva = true; await irA(de, junto(ev.a)); de.ubic = ev.a; await mirarA(de, a.grupo.position);
+    habla(de, corto(ev.texto, 90), 4500); pasar(de, a); await esperar(1600); de.lleva = false; habla(a, "Gracias, " + primero(de), 2500);
+    await esperar(900); await sentar(de);
   });
 }
 function entregar() {
@@ -135,6 +150,7 @@ export function animar(ev) {
   if (ev.tipo === "entrada") entrante(ev);
   else if (ev.tipo === "delega") delegar(ev);
   else if (ev.tipo === "reporta") reportar(ev);
+  else if (ev.tipo === "relevo") relevar(ev);
   else if (ev.tipo === "entrega") entregar();
   else if (ev.tipo === "chat" && get(ev.a)) { habla(j, "Una consulta para " + primero(get(ev.a)), 2500); viaje(j.cima(), get(ev.a).cima(), 0xffd166, 1.4); }
   else if (ev.tipo === "chatfin" && get(ev.de)) { viaje(get(ev.de).cima(), j.cima(), 0x6ee7a1, 1.4); habla(j, "Gracias, " + primero(get(ev.de)), 2500); }
@@ -155,7 +171,7 @@ export function actualizarGente(t, dt, ahora) {
         g.rotation.y += dif(g.rotation.y, Math.atan2(-d.x, -d.z)) * Math.min(1, dt * 10); }
     } else if (p.giroObj !== null) g.rotation.y += dif(g.rotation.y, p.giroObj) * Math.min(1, dt * 8);
     const sentado = 1 - p.lev, sw = p.cam ? Math.sin(p.fase) * .7 : 0;
-    p.cuerpo.position.y = .32 * p.lev + Math.sin(t * 1.6 + p.fase) * .008 * sentado + (p.cam ? Math.abs(Math.sin(p.fase)) * .04 : 0);
+    p.cuerpo.position.y = .16 * p.lev - .04 * sentado + Math.sin(t * 1.6 + p.fase) * .008 * sentado + (p.cam ? Math.abs(Math.sin(p.fase)) * .04 : 0);
     p.piernas.forEach(({ m, r }, i) => { const sg = i ? -1 : 1, base = sentado * Math.PI / 2, sp = sg * sw * p.lev;
       m.rotation.x = base + sp; r.rotation.x = -base - Math.max(0, sp) * .9; });
     p.cabeza.rotation.y = p.cam ? 0 : Math.sin(t * .5 + p.fase) * (trab ? .12 : .35); p.cabeza.rotation.x = trab && sentado > .5 ? -.18 : 0;
@@ -165,13 +181,13 @@ export function actualizarGente(t, dt, ahora) {
       b.rotation.x = tecleo * sentado + pie * p.lev;
     });
     p.carpeta.visible = p.lleva;
-    if (p.pantalla) p.pantalla.emissiveIntensity += ((trab && sentado > .5 ? 1.1 + Math.sin(t * 7 + p.fase) * .35 : .25) - p.pantalla.emissiveIntensity) * .15;
+    if (p.pantalla) p.pantalla.emissiveIntensity += ((trab && sentado > .5 ? 1.15 + Math.sin(t * 5 + p.fase) * .2 : .3) - p.pantalla.emissiveIntensity) * .15;
     p.anillo.material.opacity += ((trab ? .55 + Math.sin(t * 4) * .3 : (interaccion.hover === p.datos.id || interaccion.seleccionado === p.datos.id) ? .5 : 0) - p.anillo.material.opacity) * .2;
     p.anillo.material.color.set(trab ? 0x22a15b : 0x007bff);
     p.posEtq.copy(g.position); p.posEtq.y = 2.9 + .32 * p.lev;
     if (p.etq) {
       p.etq.classList.toggle("trabajando", trab);
-      const dicho = p.habla && ahora < p.habla.hasta ? p.habla.txt : trab ? (p.tarea.length > 70 ? p.tarea.slice(0, 68) + "…" : p.tarea) : "";
+      const dicho = p.habla && ahora < p.habla.hasta ? p.habla.txt : trab ? corto(p.paso || p.tarea, 64) : "";
       p.burbuja.classList.toggle("on", !!dicho); if (dicho) p.burbuja.textContent = dicho;
     }
   });
