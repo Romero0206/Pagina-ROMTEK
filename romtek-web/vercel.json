@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/oficina/:a/:b+", "destination": "/api/oficina/puente?ruta=:a/:b+" }
+  ]
+}
