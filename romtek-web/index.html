@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ROMTEK | Seguridad electrónica, redes y domótica en Bogotá</title>
-<meta name="description" content="Cámaras CCTV, alarmas, control de acceso, redes Wi-Fi y domótica para hogares, empresas y conjuntos. Asesoría, instalación y soporte en Bogotá. Cotiza gratis por WhatsApp.">
+<title>Instalación de cámaras, WiFi y domótica en Bogotá | ROMTEK</title>
+<meta name="description" content="Cámaras, cerraduras inteligentes, WiFi y domótica para hogares, negocios y conjuntos en Bogotá. Sin mensualidad obligatoria. Cotiza gratis por WhatsApp.">
 <link rel="canonical" href="https://www.romtek.com.co/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0B2D5B">
@@ -159,6 +159,7 @@
   }
  ]
 }
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -170,6 +171,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "No. La cotización es gratis y no te compromete a nada: nos cuentas qué necesitas, revisamos tu espacio y te enviamos la propuesta. Tú decides si avanzas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Tengo que pagar una mensualidad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No es obligatorio. Los equipos son tuyos y los usas desde tu celular. Si quieres monitoreo o un plan de mantenimiento, se cotizan aparte. Algunas funciones de terceros, como guardar video en la nube, pueden tener costo: te lo decimos antes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿De qué depende el precio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De cuántos equipos necesitas, la distancia del cableado, el tipo de puerta o pared y si tu red WiFi aguanta el sistema. Por eso primero preguntamos y después cotizamos."
    }
   },
   {
@@ -198,6 +215,22 @@
   },
   {
    "@type": "Question",
+   "name": "¿Sirven los equipos que ya tengo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Muchas veces sí. Envíanos una foto y la referencia por WhatsApp y te decimos qué se puede aprovechar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué pasa si se va el internet o la luz?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sin internet no ves las cámaras desde afuera, pero un sistema con grabador o memoria sigue grabando. Sin luz se necesita una batería de respaldo; si te interesa, la incluimos en la cotización."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "¿Quién responde si algo falla después de la instalación?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -209,7 +242,7 @@
    "name": "¿Cómo funciona el monitoreo 24/7?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Lo presta nuestro aliado SQUADRA SEGURIDAD desde su central de monitoreo, con vigilancia las 24 horas y coordinación con las autoridades cuando se presenta un evento."
+    "text": "Lo presta SQUADRA SEGURIDAD desde su propia central, con coordinación con las autoridades cuando se presenta un evento. Es un servicio aparte y opcional: tu sistema funciona con o sin él."
    }
   },
   {
@@ -480,8 +513,7 @@ footer .brand img{width:clamp(160px,20vw,210px)}
 .rv.armed[data-rv="left"]{transform:translateX(-60px)}
 .rv.armed[data-rv="right"]{transform:translateX(60px)}
 .rv.armed[data-rv="zoom"]{transform:scale(.88);filter:blur(8px)}
-.rv.armed[data-rv="clip"]{opacity:1;transform:none;clip-path:inset(0 0 100% 0 round 20px)}
-.rv.armed.in{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0 round 20px)}
+.rv.armed.in{opacity:1;transform:none;filter:none}
 
 /* ---------- horizontal services ---------- */
 .hs{position:relative;background:var(--bg)}
@@ -888,6 +920,32 @@ footer{background:#061229}
   .rot > span.on{transform:none}
   [data-speed],.marquee .row{transform:none!important;translate:none!important}
 }
+
+/* ---------- cotización clara, quién está detrás, WhatsApp por espacio ---------- */
+.clara{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,88px);align-items:center}
+.clara h2{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:700;letter-spacing:-.022em;margin:.6em 0 .5em;max-width:14ch}
+.clara-t > p{color:var(--ink-2);max-width:44ch}
+.clara .actions{margin-top:1.8em}
+.clara .clara-n{margin-top:2em;padding-top:1.4em;border-top:1px solid var(--line);font-size:.9rem}
+.hoja{border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hoja-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(20px,3vw,32px);background:linear-gradient(120deg,#071A38,#0B2D5B);color:#fff;font-family:var(--f-display);font-weight:600;font-size:.9rem;border-bottom:3px solid var(--blue)}
+.hoja-h img{width:112px;height:auto;flex:none}
+.hoja ul{list-style:none;margin:0;padding:6px clamp(20px,3vw,32px)}
+.hoja li{display:flex;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.hoja li:last-child{border-bottom:0}
+.hoja li > svg{flex:none;box-sizing:content-box;padding:11px;border-radius:12px;color:var(--blue-text);background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
+.hoja li b{display:block;font-family:var(--f-display);font-weight:700;font-size:1rem;color:var(--ink)}
+.hoja li span{font-size:.88rem;color:var(--ink-2)}
+.hoja-p{display:flex;flex-wrap:wrap;gap:8px 24px;padding:16px clamp(20px,3vw,32px);background:var(--bg-2);border-top:1px solid var(--line);font-size:.84rem;font-weight:600;color:var(--ink)}
+.hoja-p span{display:flex;align-items:center;gap:7px}.hoja-p svg{color:var(--ok);flex:none}
+.quien{display:flex;gap:20px;align-items:center;margin-top:2.6em;padding:22px 26px;max-width:720px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.06);text-align:left}
+.quien .q-ic{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--blue-ui);color:#fff}
+.quien h3{font-size:1.12rem;font-weight:700;color:#fff;margin:0 0 .3em}
+.depth .quien p{margin:0;font-size:.94rem;color:var(--on-navy-2);max-width:none}
+.seg-wa{display:inline-flex;align-items:center;gap:8px;margin:1.6em 0 0 20px;padding:.6em 0;font-weight:600;font-size:.9rem;color:var(--blue-text)}
+.seg-wa:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){.clara{grid-template-columns:minmax(0,1fr)}.clara h2{max-width:none}}
+@media (max-width:560px){.seg-wa{margin:.8em 0 0}.quien{align-items:flex-start;padding:20px}.hoja-h{align-items:flex-start;flex-direction:column;gap:10px}}
 </style>
 </head>
 <body>
@@ -948,7 +1006,7 @@ footer{background:#061229}
           <span class="ln"><span class="rot" id="rot" aria-live="off"><span class="on">protege</span><span>conecta</span><span>automatiza</span></span></span>
           <span class="ln"><span>tu espacio.</span></span>
         </h1>
-        <p class="lede">Cámaras, alarmas, cerraduras inteligentes, WiFi y domótica. Te asesoramos, instalamos y dejamos todo funcionando en tu celular: un solo equipo, de principio a fin.</p>
+        <p class="lede">Cámaras, cerraduras, WiFi y domótica con un solo equipo. Te ayudamos a elegir, lo instalamos y te enseñamos a usarlo. El sistema es tuyo y no pagas mensualidad obligatoria.</p>
         <div class="qs" role="group" aria-labelledby="qsT">
           <span class="qs-t" id="qsT">¿Qué quieres proteger? <em>Elige y cotiza gratis en un minuto</em></span>
           <div class="qs-opts">
@@ -964,8 +1022,8 @@ footer{background:#061229}
         </div>
         <ul class="trust">
           <li><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Cotización gratis y sin compromiso</li>
-          <li><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Instalación y configuración</li>
-          <li><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Soporte después de entregar</li>
+          <li><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Sin mensualidad obligatoria</li>
+          <li><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Empiezas por lo que necesitas hoy</li>
         </ul>
       </div>
 
@@ -1014,7 +1072,7 @@ footer{background:#061229}
         <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Cerraduras inteligentes</li>
         <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg>Redes y WiFi</li>
         <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>Domótica</li>
-        <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg>Monitoreo 24/7</li>
+        <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg>Monitoreo opcional</li>
       </ul>
       <ul aria-hidden="true">
         <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-cam"/></svg>Cámaras CCTV</li>
@@ -1024,7 +1082,7 @@ footer{background:#061229}
         <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Cerraduras inteligentes</li>
         <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg>Redes y WiFi</li>
         <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>Domótica</li>
-        <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg>Monitoreo 24/7</li>
+        <li><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg>Monitoreo opcional</li>
       </ul>
     </div>
   </div>
@@ -1045,9 +1103,10 @@ footer{background:#061229}
       <div class="seg-body rv" role="tabpanel" id="segPanel" aria-labelledby="t-hogar" aria-live="polite">
         <figure class="seg-photo"><img id="segImg" src="assets/img/seg-hogar.jpg" alt="Casa con cámara de seguridad y cerradura inteligente" width="1000" height="750" loading="lazy"><video id="segVideo" muted loop playsinline preload="none" poster="assets/img/seg-hogar.jpg" aria-label="Recorrido por una casa con cámaras, cerradura inteligente, alarma, luces y WiFi instalados" hidden><source src="assets/video/recorrido-casa.mp4" type="video/mp4"></video></figure>
         <div>
-          <h3 id="segTitle">Tu casa, protegida y fácil de manejar</h3>
-          <p id="segText">Cámaras que ves desde el celular, cerraduras sin llaves y luces que se programan solas. Todo pensado para tu familia.</p>
+          <h3 id="segTitle">¿Ya llegaron del colegio? Lo ves desde el trabajo.</h3>
+          <p id="segText">Cámaras, cerradura y WiFi para tu casa o apartamento, sin que tengas que saber de tecnología.</p>
           <a href="#cotizar" class="btn btn-primary mag" id="segCta">Cotizar para mi hogar <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          <a class="seg-wa" id="segWa" href="https://wa.me/573132742239?text=Hola%20ROMTEK%2C%20quiero%20cotizar%20para%20mi%20hogar." target="_blank" rel="noopener" data-loc="segmento"><svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Preguntar por WhatsApp</a>
         </div>
         <ul class="seg-list" id="segList"></ul>
       </div>
@@ -1066,12 +1125,12 @@ footer{background:#061229}
       </div>
       <div class="hs-track" id="hsTrack">
         <article class="hcard"><span class="ic"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#i-cam"/></svg></span><span class="grp">Seguridad</span><h3>Cámaras CCTV</h3><p>Videovigilancia IP y analógica con grabación y acceso desde el celular.</p><ul><li>Visión nocturna</li><li>Grabación</li><li>App móvil</li></ul><button class="want" type="button" data-svc="s1">Cotizar esto <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></article>
+        <article class="hcard"><span class="ic"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></span><span class="grp">Conectividad</span><h3>WiFi que llega a todos los cuartos</h3><p>¿Se cae la videollamada o la cámara se desconecta? Revisamos la red y la dejamos lista para todo lo demás.</p><ul><li>Cableado</li><li>WiFi</li><li>Redes empresariales</li></ul><button class="want" type="button" data-svc="s7">Cotizar esto <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></article>
         <article class="hcard"><span class="ic"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg></span><span class="grp">Seguridad</span><h3>Alarmas</h3><p>Paneles, sirenas y sensores de apertura y movimiento con alertas en tiempo real.</p><ul><li>Sensores</li><li>Sirenas</li><li>Alertas</li></ul><button class="want" type="button" data-svc="s2">Cotizar esto <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></article>
         <article class="hcard"><span class="ic"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><span class="grp">Seguridad</span><h3>Control de acceso</h3><p>Biometría, tarjetas y códigos para saber quién entra, por dónde y a qué hora.</p><ul><li>Biometría</li><li>Tarjetas</li><li>Registros</li></ul><button class="want" type="button" data-svc="s3">Cotizar esto <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></article>
         <article class="hcard"><span class="ic"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#i-door"/></svg></span><span class="grp">Intercomunicación</span><h3>Videoporteros</h3><p>Atiende la puerta desde el celular, estés donde estés.</p><ul><li>Video</li><li>Audio</li><li>Apertura remota</li></ul><button class="want" type="button" data-svc="s4">Cotizar esto <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></article>
         <article class="hcard"><span class="ic"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><span class="grp">Domótica</span><h3>Cerraduras inteligentes</h3><p>Huella, clave o app. Accesos temporales para visitas y personal.</p><ul><li>Huella</li><li>Clave</li><li>App</li></ul><button class="want" type="button" data-svc="s5">Cotizar esto <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></article>
         <article class="hcard"><span class="ic"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#i-sensor"/></svg></span><span class="grp">Domótica</span><h3>Sensores y automatización</h3><p>Luces, cortinas y escenas que responden a horarios o a presencia.</p><ul><li>Escenas</li><li>Horarios</li><li>Presencia</li></ul><button class="want" type="button" data-svc="s6">Cotizar esto <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></article>
-        <article class="hcard"><span class="ic"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></span><span class="grp">Conectividad</span><h3>Redes y WiFi</h3><p>Cableado estructurado, WiFi de cobertura completa y redes estables para tus equipos.</p><ul><li>Cableado</li><li>WiFi</li><li>Redes empresariales</li></ul><button class="want" type="button" data-svc="s7">Cotizar esto <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></article>
         <article class="hcard"><span class="ic"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#i-tool"/></svg></span><span class="grp">Soporte</span><h3>Mantenimiento y soporte</h3><p>Revisiones, ajustes y ampliaciones para que tus sistemas sigan funcionando como el primer día.</p><ul><li>Preventivo</li><li>Correctivo</li><li>Ampliaciones</li></ul><button class="want" type="button" data-svc="">Cotizar esto <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></article>
         <article class="hcard"><span class="ic"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></span><span class="grp">Integración</span><h3>Proyectos integrales</h3><p>Diseño e integración de varios sistemas en un solo proyecto, llave en mano.</p><ul><li>Diseño</li><li>Integración</li><li>Llave en mano</li></ul><button class="want" type="button" data-svc="">Cotizar esto <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></article>
         <article class="hcard final"><div><span class="grp" style="color:var(--sky)">¿No sabes por dónde empezar?</span><h3>Te ayudamos a elegir.</h3><p>Cuéntanos tu espacio y te proponemos la combinación correcta para tu presupuesto.</p></div><a href="#cotizar" class="btn btn-primary">Cotizar mi proyecto <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></article>
@@ -1099,9 +1158,10 @@ footer{background:#061229}
       <p class="rv" style="--d:.2s">Cámaras, alarmas, cerraduras, redes y automatización trabajando juntas, instaladas por el mismo equipo que después te da soporte.</p>
       <div class="nums">
         <div class="rv" style="--d:.3s"><strong>Un solo proveedor</strong><span>para seguridad, red y domótica</span></div>
-        <div class="rv" style="--d:.4s"><strong>Todo desde tu celular</strong><span>sistemas integrados en una app</span></div>
+        <div class="rv" style="--d:.4s"><strong>Todo desde tu celular</strong><span>dejamos las apps configuradas y te enseñamos a usarlas</span></div>
         <div class="rv" style="--d:.5s"><strong>Acompañamiento</strong><span>antes, durante y después</span></div>
       </div>
+      <div class="quien rv" style="--d:.55s"><span class="q-ic"><svg width="26" height="26" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span><div><h3>Hablas siempre con la misma persona.</h3><p>ROMTEK es un proyecto familiar de Bogotá. Quien te asesora es quien coordina tu instalación y te responde después.</p></div></div>
       <a href="#cotizar" class="btn btn-primary mag rv" style="--d:.6s;margin-top:2.6em">Cotizar mi proyecto <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
@@ -1118,9 +1178,9 @@ footer{background:#061229}
             <span class="ba-tag">Sin ROMTEK</span>
             <h3>Equipos sueltos, problemas sueltos.</h3>
             <ul>
-              <li><i>✕</i>Una app distinta para cada equipo</li>
+              <li><i>✕</i>Equipos sin configurar y claves que nadie anotó</li>
               <li><i>✕</i>Un técnico diferente para cada cosa</li>
-              <li><i>✕</i>Equipos que no se hablan entre sí</li>
+              <li><i>✕</i>Una red que no aguanta las cámaras</li>
               <li><i>✕</i>Nadie responde cuando algo falla</li>
             </ul>
           </div>
@@ -1130,11 +1190,11 @@ footer{background:#061229}
           <div class="ba-col"></div>
           <div class="ba-col">
             <span class="ba-tag">Con ROMTEK</span>
-            <h3>Todo integrado, todo en tu celular.</h3>
+            <h3>Todo planeado, todo en tu celular.</h3>
             <ul>
-              <li><i>✓</i>Seguridad, red y domótica en un solo sistema</li>
+              <li><i>✓</i>Seguridad, red y domótica planeadas juntas</li>
               <li><i>✓</i>Un mismo equipo instala y da soporte</li>
-              <li><i>✓</i>Monitoreo 24/7 con SQUADRA SEGURIDAD</li>
+              <li><i>✓</i>Monitoreo opcional con SQUADRA SEGURIDAD</li>
               <li><i>✓</i>Acompañamiento después de entregar</li>
             </ul>
           </div>
@@ -1153,8 +1213,8 @@ footer{background:#061229}
       </div>
       <div class="steps" id="steps">
         <div class="step"><span class="n">1</span><div><h3>Asesoría</h3><p>Nos escribes, revisamos tu espacio y entendemos qué necesitas proteger o automatizar.</p></div></div>
-        <div class="step"><span class="n">2</span><div><h3>Cotización</h3><p>Te proponemos los equipos adecuados para tu presupuesto, sin sobredimensionar.</p></div></div>
-        <div class="step"><span class="n">3</span><div><h3>Instalación</h3><p>Técnicos con experiencia instalan con orden y cuidado de tu espacio.</p></div></div>
+        <div class="step"><span class="n">2</span><div><h3>Cotización</h3><p>Recibes gratis una propuesta clara: equipos, instalación y lo que no está incluido.</p></div></div>
+        <div class="step"><span class="n">3</span><div><h3>Instalación</h3><p>Instalamos con orden, probamos cada equipo contigo y dejamos limpio el lugar.</p></div></div>
         <div class="step"><span class="n">4</span><div><h3>Configuración</h3><p>Dejamos todo funcionando en tu celular y te enseñamos a usarlo.</p></div></div>
         <div class="step"><span class="n">5</span><div><h3>Soporte</h3><p>Seguimos disponibles para ajustes, mantenimiento y ampliaciones.</p></div></div>
       </div>
@@ -1163,19 +1223,36 @@ footer{background:#061229}
 
   <section class="sec">
     <div class="wrap">
-      <div class="ally rv" data-rv="clip">
+      <div class="ally rv" data-rv="zoom">
         <span class="big"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg></span>
         <div>
           <span class="pill">Aliado · SQUADRA SEGURIDAD</span>
-          <h3>Monitoreo 24/7 con SQUADRA SEGURIDAD</h3>
-          <p>Tus sistemas ROMTEK conectados a la central de monitoreo de SQUADRA SEGURIDAD, con vigilancia las 24 horas y coordinación con las autoridades cuando se presenta un evento.</p>
+          <h3>¿Quieres que alguien esté pendiente por ti?</h3>
+          <p>El monitoreo 24/7 lo presta SQUADRA SEGURIDAD desde su propia central. Es un servicio aparte y opcional: tu sistema funciona con o sin él.</p>
           <ul class="ally-list">
-            <li><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Monitoreo 24/7</li>
+            <li><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Monitoreo opcional</li>
             <li><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Central de monitoreo</li>
             <li><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Coordinación con las autoridades</li>
           </ul>
         </div>
         <a href="#cotizar" class="btn btn-primary mag" data-svc="s8">Cotizar con monitoreo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cotizacion-clara" aria-labelledby="claraT">
+    <div class="wrap clara">
+      <div class="clara-t">
+        <span class="label">Cotización clara</span>
+        <h2 id="claraT" class="split">Sabes qué pagas antes de decidir.</h2>
+        <p class="rv">Tu cotización es gratis y llega por WhatsApp, explicada en palabras sencillas.</p>
+        <div class="actions rv"><a href="#cotizar" class="btn btn-primary mag">Cotizar mi proyecto <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
+        <p class="clara-n rv">El precio depende de tu espacio: cuántos equipos necesitas, la distancia del cableado y tu red WiFi. Por eso primero preguntamos y después cotizamos.</p>
+      </div>
+      <div class="hoja rv" data-rv="right">
+        <div class="hoja-h"><img src="assets/img/logo-negativo.svg" alt="ROMTEK" width="640" height="93" loading="lazy"><span>Qué trae tu cotización</span></div>
+        <ul><li style="--i:0"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-cam"/></svg><div><b>Los equipos</b><span>Con marca y referencia</span></div></li><li style="--i:1"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-tool"/></svg><div><b>La instalación y los materiales</b><span>Lo que cuesta ponerlos a funcionar</span></div></li><li style="--i:2"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><div><b>La configuración</b><span>Y la explicación de uso</span></div></li><li style="--i:3"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><div><b>Lo que no está incluido</b><span>Dicho desde el principio</span></div></li><li style="--i:4"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><div><b>Opciones por etapas</b><span>Para empezar con menos y ampliar después</span></div></li></ul>
+        <div class="hoja-p"><span><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Sin mensualidad obligatoria</span><span><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Gratis y sin compromiso</span></div>
       </div>
     </div>
   </section>
@@ -1190,11 +1267,15 @@ footer{background:#061229}
       </div>
       <div class="faq-list">
         <details class="rv" open><summary>¿La cotización tiene algún costo?</summary><p>No. La cotización es gratis y no te compromete a nada: nos cuentas qué necesitas, revisamos tu espacio y te enviamos la propuesta. Tú decides si avanzas.</p></details>
+        <details class="rv"><summary>¿Tengo que pagar una mensualidad?</summary><p>No es obligatorio. Los equipos son tuyos y los usas desde tu celular. Si quieres monitoreo o un plan de mantenimiento, se cotizan aparte. Algunas funciones de terceros, como guardar video en la nube, pueden tener costo: te lo decimos antes.</p></details>
+        <details class="rv"><summary>¿De qué depende el precio?</summary><p>De cuántos equipos necesitas, la distancia del cableado, el tipo de puerta o pared y si tu red WiFi aguanta el sistema. Por eso primero preguntamos y después cotizamos.</p></details>
         <details class="rv"><summary>¿Qué necesito para cotizar?</summary><p>Solo tu nombre y tu celular. Si quieres, indícanos el tipo de espacio y lo que te interesa; el resto lo vemos contigo por WhatsApp.</p></details>
         <details class="rv"><summary>¿Tengo que instalar todo de una vez?</summary><p>No. Puedes empezar por lo más importante, por ejemplo las cámaras o una cerradura, y ampliar después. Proponemos los equipos pensando en que el sistema pueda crecer.</p></details>
         <details class="rv"><summary>¿Puedo ver y controlar todo desde el celular?</summary><p>Sí. Dejamos los sistemas configurados en tu celular y te enseñamos a usarlos antes de entregar.</p></details>
+        <details class="rv"><summary>¿Sirven los equipos que ya tengo?</summary><p>Muchas veces sí. Envíanos una foto y la referencia por WhatsApp y te decimos qué se puede aprovechar.</p></details>
+        <details class="rv"><summary>¿Qué pasa si se va el internet o la luz?</summary><p>Sin internet no ves las cámaras desde afuera, pero un sistema con grabador o memoria sigue grabando. Sin luz se necesita una batería de respaldo; si te interesa, la incluimos en la cotización.</p></details>
         <details class="rv"><summary>¿Quién responde si algo falla después de la instalación?</summary><p>El mismo equipo que instaló. Seguimos disponibles para ajustes, mantenimiento y ampliaciones.</p></details>
-        <details class="rv"><summary>¿Cómo funciona el monitoreo 24/7?</summary><p>Lo presta nuestro aliado SQUADRA SEGURIDAD desde su central de monitoreo, con vigilancia las 24 horas y coordinación con las autoridades cuando se presenta un evento.</p></details>
+        <details class="rv"><summary>¿Cómo funciona el monitoreo 24/7?</summary><p>Lo presta SQUADRA SEGURIDAD desde su propia central, con coordinación con las autoridades cuando se presenta un evento. Es un servicio aparte y opcional: tu sistema funciona con o sin él.</p></details>
         <details class="rv"><summary>¿En qué zonas trabajan?</summary><p>En Bogotá. Si estás en un municipio cercano, escríbenos y lo revisamos.</p></details>
       </div>
     </div>
@@ -1556,10 +1637,10 @@ footer{background:#061229}
 
   /* ---------- segments ---------- */
   var seg={
-    hogar:{t:'Tu casa, protegida y fácil de manejar',p:'Cámaras que ves desde el celular, cerraduras sin llaves y luces que se programan solas. Todo pensado para tu familia.',c:'Cotizar para mi hogar',v:'e1',l:['Cámaras con visión nocturna y acceso remoto','Cerradura inteligente con huella y clave','Alarma con sensores de puertas y ventanas','Luces y escenas automatizadas','WiFi estable en todos los espacios']},
-    empresa:{t:'Control y continuidad para tu operación',p:'Protegemos instalaciones, controlamos el ingreso del personal y dejamos una red confiable para que tu equipo trabaje sin interrupciones.',c:'Cotizar para mi empresa',v:'e2',l:['Control de acceso biométrico por áreas','CCTV con grabación y respaldo','Cableado estructurado y redes empresariales','Alarmas con alertas al responsable','Integración de sistemas en una sola plataforma']},
-    comercio:{t:'Vigila tu negocio aunque no estés',p:'Revisa caja, bodega y entrada desde el celular. Recibe alertas si algo pasa fuera de horario.',c:'Cotizar para mi comercio',v:'e3',l:['Cámaras en caja, bodega y fachada','Alarma con horario de armado automático','Sensores de apertura y movimiento','WiFi para clientes separado de la red del negocio']},
-    conjunto:{t:'Seguridad para toda la comunidad',p:'Soluciones para porterías, zonas comunes y parqueaderos, con control de quién entra y sale.',c:'Cotizar para mi conjunto',v:'e4',l:['Videoporteros por apartamento o torre','Control de acceso vehicular y peatonal','CCTV en zonas comunes y perímetro','Registro de visitantes','Redes para portería y administración']}
+    hogar:{t:'¿Ya llegaron del colegio? Lo ves desde el trabajo.',p:'Cámaras, cerradura y WiFi para tu casa o apartamento, sin que tengas que saber de tecnología.',c:'Cotizar para mi hogar',v:'e1',l:['Cámaras con visión nocturna y acceso remoto','Cerradura inteligente con huella y clave','Alarma con sensores de puertas y ventanas','Luces y escenas automatizadas','WiFi estable en todos los espacios']},
+    empresa:{t:'Control y continuidad para tu operación',p:'Protegemos instalaciones, controlamos el ingreso del personal y dejamos una red confiable para que tu equipo trabaje sin interrupciones.',c:'Cotizar para mi empresa',v:'e2',l:['Control de acceso biométrico por áreas','CCTV con grabación y respaldo','Cableado estructurado y redes empresariales','Alarmas con alertas al responsable','Un solo responsable para todos los sistemas']},
+    comercio:{t:'Tu local a la vista, aunque no estés.',p:'Mira caja, bodega y entrada desde el celular, y recibe un aviso si algo se mueve fuera de horario.',c:'Cotizar para mi comercio',v:'e3',l:['Cámaras en caja, bodega y fachada','Alarma con horario de armado automático','Sensores de apertura y movimiento','WiFi para clientes separado de la red del negocio']},
+    conjunto:{t:'Una propuesta clara para llevar al consejo.',p:'Portería, accesos y zonas comunes, con el detalle de equipos, alcance y etapas.',c:'Cotizar para mi conjunto',v:'e4',l:['Videoporteros por apartamento o torre','Control de acceso vehicular y peatonal','CCTV en zonas comunes y perímetro','Registro de visitantes','Redes para portería y administración']}
   };
   var segTabs=$('segTabs'),pill=$('pillbg'),tabs=segTabs.querySelectorAll('button'),segBody=$('segPanel'),curSeg='hogar';
   segTabs.classList.remove('nojs');
@@ -1573,6 +1654,7 @@ footer{background:#061229}
     if(vid){if(k==='hogar'){im.hidden=true;vid.hidden=false;if(vidVis)vidPlay();}else{vid.pause();vid.hidden=true;im.hidden=false;}}
     $('segTitle').textContent=s.t;$('segText').textContent=s.p;
     $('segCta').firstChild.nodeValue=s.c+' ';
+    $('segWa').href='https://wa.me/573132742239?text='+encodeURIComponent('Hola ROMTEK, quiero cotizar para mi '+k+'.');
     var ul=$('segList');ul.innerHTML='';
     s.l.forEach(function(x,i){var li=document.createElement('li');li.style.setProperty('--i',i);li.innerHTML='<svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>';li.appendChild(document.createTextNode(x));ul.appendChild(li);});
     tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.seg===k));});
